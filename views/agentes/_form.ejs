@@ -1,0 +1,13 @@
+<% if (erro) { %>
+    <p style="color:red"><strong>Erro:</strong> <%= erro %></p>
+<% } %>
+
+<label>Nome <input type="text" name="nome" value="<%= agente.nome || '' %>" required></label><br>
+<label>CNPJ <input type="text" name="cnpj" value="<%= agente.cnpj || '' %>" required></label><br>
+<label>Endereço <input type="text" name="endereco" value="<%= agente.endereco || '' %>" required></label><br>
+<label>Tipo
+    <select name="tipo" required>
+        <option value="empresa" <%= agente.tipo === 'empresa' ? 'selected' : '' %>>Empresa</option>
+        <option value="banco" <%= agente.tipo === 'banco' ? 'selected' : '' %>>Banco</option>
+    </select>
+</label><br>

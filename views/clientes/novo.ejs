@@ -1,8 +1,6 @@
+<h1>Novo cliente</h1>
 <form action="/clientes" method="POST">
-    <input type="text" placeholder="Nome" name="nome">
-    <input type="text" placeholder="CPF" name="cpf">
-    <input type="text" placeholder="RG" name="rg">
-    <input type="text" placeholder="Endereço" name="endereco">
-    <input type="text" placeholder="Profissão" name="profissao">
+    <%- include('_form') %>
     <button type="submit">Salvar</button>
 </form>
+<a href="/clientes">Voltar</a>

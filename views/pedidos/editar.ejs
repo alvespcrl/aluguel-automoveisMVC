@@ -1,0 +1,6 @@
+<h1>Editar pedido</h1>
+<form action="/pedidos/<%= pedido._id %>/editar" method="POST">
+    <%- include('_form') %>
+    <button type="submit">Salvar</button>
+</form>
+<a href="/pedidos">Voltar</a>

@@ -1,0 +1,30 @@
+<% const paraInput = d => { const x = new Date(d); return d && !isNaN(x) ? x.toISOString().slice(0, 10) : ''; }; %>
+<% if (erro) { %>
+    <p style="color:red"><strong>Erro:</strong> <%= erro %></p>
+<% } %>
+
+<% if (pedido._id) { %>
+    <p>Cliente: <strong><%= pedido.cliente ? pedido.cliente.nome : '(removido)' %></strong></p>
+<% } else { %>
+    <label>Cliente
+        <select name="cliente" required>
+            <option value="">-- escolha --</option>
+            <% clientes.forEach(c => { %>
+                <option value="<%= c._id %>" <%= String(pedido.cliente) === String(c._id) ? 'selected' : '' %>><%= c.nome %> (<%= c.cpf %>)</option>
+            <% }) %>
+        </select>
+    </label><br>
+<% } %>
+
+<label>Automóvel
+    <select name="automovel" required>
+        <option value="">-- escolha --</option>
+        <% automoveis.forEach(a => { %>
+            <option value="<%= a._id %>" <%= String(pedido.automovel && pedido.automovel._id ? pedido.automovel._id : pedido.automovel) === String(a._id) ? 'selected' : '' %>>
+                <%= a.marca %> <%= a.modelo %> (<%= a.ano %>) — <%= a.placa %>
+            </option>
+        <% }) %>
+    </select>
+</label><br>
+<label>Início <input type="date" name="dataInicio" value="<%= paraInput(pedido.dataInicio) %>" required></label><br>
+<label>Fim <input type="date" name="dataFim" value="<%= paraInput(pedido.dataFim) %>" required></label><br>

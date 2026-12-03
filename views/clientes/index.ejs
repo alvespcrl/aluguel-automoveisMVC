@@ -1,14 +1,24 @@
-<h1> Clientes </h1>
+<h1>Clientes</h1>
+<% if (clientes.length === 0) { %>
+    <p>Nenhum cliente cadastrado.</p>
+<% } %>
 <ul>
-    <% clientes.forEach(cliente => { %> 
-    <li><%= cliente.nome %> (<%= cliente.cpf %> <%=cliente.profissao %>)</li>
-
-    <form action="/clientes/<%= cliente._id %>/excluir" method="POST">
-    <button type="submit">Excluir</button>
-    </form> <a href="/clientes/<%= cliente._id %>/editar">Editar</a>
-
-        <% }) %>
-
+    <% clientes.forEach(cliente => { %>
+        <li>
+            <strong><%= cliente.nome %></strong> — CPF <%= cliente.cpf %> — <%= cliente.profissao %>
+            <% if (cliente.vinculos.length > 0) { %>
+                <ul>
+                    <% cliente.vinculos.forEach(v => { %>
+                        <li><%= v.entidadeEmpregadora %>: R$ <%= v.rendimento.toFixed(2) %></li>
+                    <% }) %>
+                </ul>
+            <% } %>
+            <a href="/clientes/<%= cliente._id %>/editar">Editar</a>
+            <form action="/clientes/<%= cliente._id %>/excluir" method="POST" style="display:inline"
+                  onsubmit="return confirm('Excluir este cliente?')">
+                <button type="submit">Excluir</button>
+            </form>
+        </li>
+    <% }) %>
 </ul>
-
-<a href="/clientes/novo">Novo cliente</a>
+<a href="/clientes/novo">Novo cliente</a> | <a href="/automoveis">Automóveis</a>

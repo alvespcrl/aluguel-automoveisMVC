@@ -1,0 +1,6 @@
+<h1>Editar agente</h1>
+<form action="/agentes/<%= agente._id %>/editar" method="POST">
+    <%- include('_form') %>
+    <button type="submit">Salvar</button>
+</form>
+<a href="/agentes">Voltar</a>

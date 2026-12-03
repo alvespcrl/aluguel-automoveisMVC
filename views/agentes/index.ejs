@@ -1,0 +1,17 @@
+<h1>Agentes</h1>
+<% if (agentes.length === 0) { %>
+    <p>Nenhum agente cadastrado.</p>
+<% } %>
+<ul>
+    <% agentes.forEach(agente => { %>
+        <li>
+            <strong><%= agente.nome %></strong> — CNPJ <%= agente.cnpj %> — <%= agente.tipo %>
+            <a href="/agentes/<%= agente._id %>/editar">Editar</a>
+            <form action="/agentes/<%= agente._id %>/excluir" method="POST" style="display:inline"
+                  onsubmit="return confirm('Excluir este agente?')">
+                <button type="submit">Excluir</button>
+            </form>
+        </li>
+    <% }) %>
+</ul>
+<a href="/agentes/novo">Novo agente</a> | <a href="/clientes">Clientes</a> | <a href="/automoveis">Automóveis</a>

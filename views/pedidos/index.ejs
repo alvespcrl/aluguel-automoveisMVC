@@ -1,0 +1,37 @@
+<h1>Pedidos de aluguel</h1>
+
+<form action="/pedidos" method="GET">
+    <label>Ver pedidos de:
+        <select name="cliente" onchange="this.form.submit()">
+            <option value="">Todos os clientes</option>
+            <% clientes.forEach(c => { %>
+                <option value="<%= c._id %>" <%= clienteSelecionado === String(c._id) ? 'selected' : '' %>><%= c.nome %></option>
+            <% }) %>
+        </select>
+    </label>
+</form>
+
+<% if (pedidos.length === 0) { %>
+    <p>Nenhum pedido encontrado.</p>
+<% } %>
+<ul>
+    <% pedidos.forEach(p => { %>
+        <li>
+            <strong><%= p.cliente ? p.cliente.nome : '(cliente removido)' %></strong> —
+            <%= p.automovel ? p.automovel.marca + ' ' + p.automovel.modelo + ' (' + p.automovel.placa + ')' : '(automóvel removido)' %><br>
+            Período: <%= p.dataInicio.toLocaleDateString('pt-BR', { timeZone: 'UTC' }) %> a <%= p.dataFim.toLocaleDateString('pt-BR', { timeZone: 'UTC' }) %>
+            | Criado em: <%= p.dataCriacao.toLocaleDateString('pt-BR') %>
+            | <strong>Status: <%= p.status %></strong>
+            <% if (p.agente) { %> | Agente: <%= p.agente.nome %><% } %>
+            <br>
+            <% if (p.podeEditar()) { %><a href="/pedidos/<%= p._id %>/editar">Editar</a><% } %>
+            <% if (p.podeCancelar()) { %>
+                <form action="/pedidos/<%= p._id %>/cancelar" method="POST" style="display:inline"
+                      onsubmit="return confirm('Cancelar este pedido?')">
+                    <button type="submit">Cancelar</button>
+                </form>
+            <% } %>
+        </li>
+    <% }) %>
+</ul>
+<a href="/pedidos/novo">Novo pedido</a> | <a href="/clientes">Clientes</a> | <a href="/automoveis">Automóveis</a> | <a href="/agentes">Agentes</a>

@@ -1,0 +1,19 @@
+<% if (erro) { %>
+    <p style="color:red"><strong>Erro:</strong> <%= erro %></p>
+<% } %>
+
+<label>Nome <input type="text" name="nome" value="<%= cliente.nome || '' %>" required></label><br>
+<label>CPF <input type="text" name="cpf" value="<%= cliente.cpf || '' %>" required></label><br>
+<label>RG <input type="text" name="rg" value="<%= cliente.rg || '' %>" required></label><br>
+<label>Endereço <input type="text" name="endereco" value="<%= cliente.endereco || '' %>" required></label><br>
+<label>Profissão <input type="text" name="profissao" value="<%= cliente.profissao || '' %>" required></label><br>
+
+<h3>Vínculos empregatícios (até 3)</h3>
+<% for (let i = 0; i < 3; i++) {
+       const v = (cliente.vinculos && cliente.vinculos[i]) || {}; %>
+    <div>
+        <input type="text" name="vinculos[<%= i %>][entidadeEmpregadora]" placeholder="Entidade empregadora" value="<%= v.entidadeEmpregadora || '' %>">
+        <input type="number" step="0.01" min="0" name="vinculos[<%= i %>][rendimento]" placeholder="Rendimento (R$)" value="<%= v.rendimento !== undefined ? v.rendimento : '' %>">
+    </div>
+<% } %>
+<p><small>Deixe em branco as linhas que não for usar.</small></p>
