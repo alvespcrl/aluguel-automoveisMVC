@@ -34,6 +34,35 @@ pedidoSchema.methods.cancelar = function () {
     this.status = 'Cancelado';
 };
 
+
+// RN04: só pedido "Em análise" pode ser avaliado (cancelado nunca avança)
+pedidoSchema.methods.podeSerAvaliado = function () {
+    return this.status === 'Em análise';
+};
+
+// RN05: a avaliação registra o agente responsável
+pedidoSchema.methods.aprovar = function (agenteId) {
+    if (!this.podeSerAvaliado()) throw new Error('Só pedidos em análise podem ser avaliados (status: ' + this.status + ').');
+    this.status = 'Aprovado';
+    this.agente = agenteId;
+};
+
+pedidoSchema.methods.reprovar = function (agenteId) {
+    if (!this.podeSerAvaliado()) throw new Error('Só pedidos em análise podem ser avaliados (status: ' + this.status + ').');
+    this.status = 'Reprovado';
+    this.agente = agenteId;
+};
+
+// Contrato só nasce de pedido aprovado
+pedidoSchema.methods.podeIniciarContrato = function () {
+    return this.status === 'Aprovado';
+};
+
+pedidoSchema.methods.iniciarContrato = function () {
+    if (!this.podeIniciarContrato()) throw new Error('Só pedidos aprovados podem iniciar contrato (status: ' + this.status + ').');
+    this.status = 'Contrato em execução';
+};
+
 const PedidoAluguel = mongoose.model('PedidoAluguel', pedidoSchema);
 PedidoAluguel.STATUS = STATUS;
 module.exports = PedidoAluguel;

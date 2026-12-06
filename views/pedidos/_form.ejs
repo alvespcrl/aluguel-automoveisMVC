@@ -6,14 +6,7 @@
 <% if (pedido._id) { %>
     <p>Cliente: <strong><%= pedido.cliente ? pedido.cliente.nome : '(removido)' %></strong></p>
 <% } else { %>
-    <label>Cliente
-        <select name="cliente" required>
-            <option value="">-- escolha --</option>
-            <% clientes.forEach(c => { %>
-                <option value="<%= c._id %>" <%= String(pedido.cliente) === String(c._id) ? 'selected' : '' %>><%= c.nome %> (<%= c.cpf %>)</option>
-            <% }) %>
-        </select>
-    </label><br>
+    <p>Cliente: <strong><%= usuario.nome %></strong></p>
 <% } %>
 
 <label>Automóvel

@@ -1,0 +1,15 @@
+<%- include('../_menu') %>
+<h1>Contratos de crédito</h1>
+<% if (contratos.length === 0) { %><p>Nenhum contrato.</p><% } %>
+<ul>
+    <% contratos.forEach(c => { %>
+        <li>
+            <strong><%= c.pedido && c.pedido.cliente ? c.pedido.cliente.nome : '(pedido removido)' %></strong> —
+            <%= c.pedido && c.pedido.automovel ? c.pedido.automovel.marca + ' ' + c.pedido.automovel.modelo : '' %><br>
+            R$ <%= c.valorFinanciado.toFixed(2).replace('.', ',') %> em <%= c.prazoMeses %> meses
+            | Situação: <strong><%= c.situacao %></strong>
+            | Banco: <%= c.agente ? c.agente.nome : '(agente removido)' %>
+            | Em <%= c.dataContrato.toLocaleDateString('pt-BR') %>
+        </li>
+    <% }) %>
+</ul>

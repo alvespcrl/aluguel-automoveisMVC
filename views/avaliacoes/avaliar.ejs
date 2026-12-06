@@ -1,0 +1,18 @@
+<%- include('../_menu') %>
+<h1>Avaliação financeira</h1>
+<p>Pedido de <strong><%= pedido.cliente ? pedido.cliente.nome : '' %></strong> —
+   <%= pedido.automovel ? pedido.automovel.marca + ' ' + pedido.automovel.modelo : '' %></p>
+<% if (erro) { %><p style="color:red"><%= erro %></p><% } %>
+<form action="/avaliacoes/<%= pedido._id %>" method="POST">
+    <p>Agente responsável: <strong><%= usuario.nome %></strong></p>
+    <label>Parecer:
+        <select name="parecer">
+            <option value="">Escolha...</option>
+            <option value="aprovado">Aprovado</option>
+            <option value="reprovado">Reprovado</option>
+        </select>
+    </label><br>
+    <label>Observação:<br><textarea name="observacao" rows="3"></textarea></label><br>
+    <button type="submit">Salvar avaliação</button>
+</form>
+<a href="/avaliacoes/pendentes">Voltar</a>

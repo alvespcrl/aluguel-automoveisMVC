@@ -1,0 +1,13 @@
+<%- include('../_menu') %>
+<h1>Conceder contrato de crédito</h1>
+<p>Pedido de <strong><%= pedido.cliente ? pedido.cliente.nome : '' %></strong> —
+   <%= pedido.automovel ? pedido.automovel.marca + ' ' + pedido.automovel.modelo : '' %>
+   (status: <%= pedido.status %>)</p>
+<p>Banco concedente: <strong><%= usuario.nome %></strong></p>
+<% if (erro) { %><p style="color:red"><%= erro %></p><% } %>
+<form action="/contratos/<%= pedido._id %>" method="POST">
+    <label>Valor financiado (R$) <input type="number" step="0.01" name="valorFinanciado" value="<%= contrato.valorFinanciado || '' %>" required></label><br>
+    <label>Prazo (meses) <input type="number" name="prazoMeses" value="<%= contrato.prazoMeses || '' %>" required></label><br>
+    <button type="submit">Conceder crédito</button>
+</form>
+<a href="/pedidos">Voltar</a>

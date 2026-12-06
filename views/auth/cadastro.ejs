@@ -1,0 +1,19 @@
+<h1>Criar usuário</h1>
+<% if (erro) { %><p style="color:red"><%= erro %></p><% } %>
+<form action="/auth/cadastro" method="POST">
+    <label>E-mail <input type="email" name="email" required></label><br>
+    <label>Senha (mín. 6) <input type="password" name="senha" required></label><br>
+    <label>Quem é você?
+        <select name="vinculo" required>
+            <option value="">-- escolha --</option>
+            <optgroup label="Clientes">
+                <% clientes.forEach(c => { %><option value="cliente:<%= c._id %>"><%= c.nome %> (<%= c.cpf %>)</option><% }) %>
+            </optgroup>
+            <optgroup label="Agentes">
+                <% agentes.forEach(a => { %><option value="agente:<%= a._id %>"><%= a.nome %> (<%= a.tipo %>)</option><% }) %>
+            </optgroup>
+        </select>
+    </label><br>
+    <button type="submit">Criar usuário</button>
+</form>
+<a href="/auth/login">Voltar ao login</a>

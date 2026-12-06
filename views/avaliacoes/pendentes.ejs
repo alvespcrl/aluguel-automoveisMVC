@@ -1,0 +1,13 @@
+<%- include('../_menu') %>
+<h1>Pedidos aguardando avaliação</h1>
+<% if (pedidos.length === 0) { %><p>Nenhum pedido pendente.</p><% } %>
+<ul>
+    <% pedidos.forEach(p => { %>
+        <li>
+            <strong><%= p.cliente ? p.cliente.nome : '(cliente removido)' %></strong> —
+            <%= p.automovel ? p.automovel.marca + ' ' + p.automovel.modelo : '(automóvel removido)' %>
+            <a href="/avaliacoes/novo/<%= p._id %>">Avaliar</a>
+        </li>
+    <% }) %>
+</ul>
+<a href="/avaliacoes">Ver histórico de avaliações</a>

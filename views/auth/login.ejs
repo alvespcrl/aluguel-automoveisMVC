@@ -1,0 +1,9 @@
+<h1>Entrar</h1>
+<% if (erro) { %><p style="color:red"><%= erro %></p><% } %>
+<form action="/auth/login" method="POST">
+    <label>E-mail <input type="email" name="email" required></label><br>
+    <label>Senha <input type="password" name="senha" required></label><br>
+    <button type="submit">Entrar</button>
+</form>
+<p>Primeiro acesso? 1) <a href="/clientes/novo">Cadastrar cliente</a> ou <a href="/agentes/novo">cadastrar agente</a>;
+   2) <a href="/auth/cadastro">criar usuário (e-mail e senha)</a>.</p>

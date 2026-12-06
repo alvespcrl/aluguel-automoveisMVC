@@ -1,0 +1,14 @@
+<%- include('../_menu') %>
+<h1>Histórico de avaliações</h1>
+<% if (avaliacoes.length === 0) { %><p>Nenhuma avaliação feita.</p><% } %>
+<ul>
+    <% avaliacoes.forEach(a => { %>
+        <li>
+            <%= a.pedido && a.pedido.cliente ? a.pedido.cliente.nome : '(pedido removido)' %> —
+            <strong><%= a.parecer %></strong> por <%= a.agente ? a.agente.nome : '(agente removido)' %>
+            em <%= a.dataAnalise.toLocaleDateString('pt-BR') %><br>
+            Obs.: <%= a.observacao %>
+        </li>
+    <% }) %>
+</ul>
+<a href="/avaliacoes/pendentes">Pendentes</a>

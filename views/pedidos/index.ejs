@@ -1,5 +1,7 @@
+<%- include('../_menu') %>
 <h1>Pedidos de aluguel</h1>
 
+<% if (usuario.perfil === 'agente') { %>
 <form action="/pedidos" method="GET">
     <label>Ver pedidos de:
         <select name="cliente" onchange="this.form.submit()">
@@ -10,6 +12,7 @@
         </select>
     </label>
 </form>
+<% } %>
 
 <% if (pedidos.length === 0) { %>
     <p>Nenhum pedido encontrado.</p>
@@ -23,15 +26,27 @@
             | Criado em: <%= p.dataCriacao.toLocaleDateString('pt-BR') %>
             | <strong>Status: <%= p.status %></strong>
             <% if (p.agente) { %> | Agente: <%= p.agente.nome %><% } %>
+            <% if (comContrato.includes(String(p._id))) { %> | <em>Crédito concedido</em><% } %>
             <br>
-            <% if (p.podeEditar()) { %><a href="/pedidos/<%= p._id %>/editar">Editar</a><% } %>
-            <% if (p.podeCancelar()) { %>
-                <form action="/pedidos/<%= p._id %>/cancelar" method="POST" style="display:inline"
-                      onsubmit="return confirm('Cancelar este pedido?')">
-                    <button type="submit">Cancelar</button>
-                </form>
+            <% if (usuario.perfil === 'cliente') { %>
+                <% if (p.podeEditar()) { %><a href="/pedidos/<%= p._id %>/editar">Editar</a><% } %>
+                <% if (p.podeCancelar()) { %>
+                    <form action="/pedidos/<%= p._id %>/cancelar" method="POST" style="display:inline"
+                          onsubmit="return confirm('Cancelar este pedido?')">
+                        <button type="submit">Cancelar</button>
+                    </form>
+                <% } %>
+            <% } else { %>
+                <% if (p.podeSerAvaliado()) { %><a href="/avaliacoes/novo/<%= p._id %>">Avaliar</a><% } %>
+                <% if (p.podeIniciarContrato()) { %>
+                    <form action="/pedidos/<%= p._id %>/iniciar-contrato" method="POST" style="display:inline">
+                        <button type="submit">Iniciar contrato</button>
+                    </form>
+                <% } %>
+                <% if (usuario.tipoAgente === 'banco' && ['Aprovado', 'Contrato em execução'].includes(p.status) && !comContrato.includes(String(p._id))) { %>
+                    <a href="/contratos/novo/<%= p._id %>">Conceder crédito</a>
+                <% } %>
             <% } %>
         </li>
     <% }) %>
 </ul>
-<a href="/pedidos/novo">Novo pedido</a> | <a href="/clientes">Clientes</a> | <a href="/automoveis">Automóveis</a> | <a href="/agentes">Agentes</a>
