@@ -6,7 +6,7 @@ Entregas desta sprint (versão inicial, antes de qualquer feedback):
 |---|---|
 | Diagrama de Casos de Uso | [`diagrama-de-casos-de-uso.png`](diagrama-de-casos-de-uso.png) |
 | Histórias de Usuário | [`historias-de-usuario.md`](historias-de-usuario.md) |
-| Diagrama de Classes | [`diagrama-de-classes.png`](diagrama-de-classes.png) · [`diagrama-de-classes.md`](diagrama-de-classes.md) (Mermaid) |
+| Diagrama de Classes | [`diagrama-de-classes.png`](diagrama-de-classes.png) ·|
 | Diagrama de Pacotes | [`diagrama-de-pacotes.png`](diagrama-de-pacotes.png) |
 
 Os arquivos `.dot` são o código-fonte dos diagramas de classes e de pacotes (Graphviz).

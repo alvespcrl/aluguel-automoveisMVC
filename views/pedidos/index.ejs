@@ -24,7 +24,7 @@
             <%= p.automovel ? p.automovel.marca + ' ' + p.automovel.modelo + ' (' + p.automovel.placa + ')' : '(automóvel removido)' %><br>
             Período: <%= p.dataInicio.toLocaleDateString('pt-BR', { timeZone: 'UTC' }) %> a <%= p.dataFim.toLocaleDateString('pt-BR', { timeZone: 'UTC' }) %>
             | Criado em: <%= p.dataCriacao.toLocaleDateString('pt-BR') %>
-            | <strong>Status: <%= p.status %></strong>
+            | <span class="selo selo-<%= ({'Em análise':'analise','Aprovado':'aprovado','Reprovado':'reprovado','Cancelado':'cancelado','Contrato em execução':'contrato'})[p.status] %>"><%= p.status %></span>
             <% if (p.agente) { %> | Agente: <%= p.agente.nome %><% } %>
             <% if (comContrato.includes(String(p._id))) { %> | <em>Crédito concedido</em><% } %>
             <br>

@@ -1,0 +1,73 @@
+:root {
+    --azul: #1d4ed8;
+    --azul-escuro: #1e3a8a;
+    --fundo: #f3f4f6;
+    --card: #ffffff;
+    --texto: #1f2937;
+    --cinza: #6b7280;
+    --borda: #e5e7eb;
+    --verde: #15803d;
+    --vermelho: #b91c1c;
+    --amarelo: #a16207;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fundo); color: var(--texto); line-height: 1.5; }
+
+/* Barra do topo */
+.topo { background: var(--azul-escuro); color: #fff; }
+.topo-in { max-width: 960px; margin: 0 auto; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.marca { color: #fff; font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+.topo nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; flex: 1; }
+.topo nav a { color: #dbeafe; text-decoration: none; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+.topo nav a:hover { color: #fff; border-bottom-color: #fff; }
+.usuario { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; }
+.usuario small { opacity: 0.8; }
+.usuario form { margin: 0; }
+
+/* Conteúdo */
+.conteudo { max-width: 960px; margin: 1.5rem auto; padding: 1.5rem; background: var(--card); border: 1px solid var(--borda); border-radius: 10px; }
+h1 { margin-top: 0; font-size: 1.6rem; }
+a { color: var(--azul); }
+footer { text-align: center; color: var(--cinza); font-size: 0.85rem; padding: 1rem; }
+
+/* Listas viram cartões */
+ul { padding-left: 1.2rem; }
+.conteudo > ul { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+.conteudo > ul > li { border: 1px solid var(--borda); border-radius: 8px; padding: 0.9rem 1rem; background: #fafafa; }
+.conteudo > ul > li ul { margin: 0.4rem 0; color: var(--cinza); }
+
+/* Formulários */
+form label { display: block; margin-bottom: 0.75rem; font-weight: 600; }
+form br { display: none; }   /* os <br> antigos dos formulários não precisam mais */
+input, select, textarea { display: block; width: 100%; max-width: 420px; margin-top: 0.25rem; padding: 0.5rem 0.6rem; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; font-weight: 400; background: #fff; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #93c5fd; border-color: var(--azul); }
+fieldset { border: 1px solid var(--borda); border-radius: 8px; margin: 0 0 1rem; padding: 0.75rem 1rem; }
+legend { font-weight: 700; padding: 0 0.4rem; }
+
+/* Botões e links de ação */
+button, .botao { display: inline-block; background: var(--azul); color: #fff; border: 0; border-radius: 6px; padding: 0.45rem 0.9rem; font: inherit; cursor: pointer; text-decoration: none; }
+button:hover, .botao:hover { background: var(--azul-escuro); }
+.topo button { background: transparent; border: 1px solid #93c5fd; padding: 0.25rem 0.7rem; }
+.topo button:hover { background: #1d4ed8; }
+li form button { background: #fff; color: var(--vermelho); border: 1px solid #fca5a5; padding: 0.25rem 0.7rem; }
+li form button:hover { background: #fee2e2; }
+li form[action*="iniciar-contrato"] button { color: var(--verde); border-color: #86efac; }
+li form[action*="iniciar-contrato"] button:hover { background: #dcfce7; }
+li > a { display: inline-block; margin-right: 0.6rem; font-weight: 600; }
+
+/* Mensagem de erro */
+p[style*="color:red"], .erro { background: #fee2e2; color: var(--vermelho) !important; border: 1px solid #fecaca; border-radius: 6px; padding: 0.6rem 0.8rem; }
+
+/* Selo de status do pedido */
+.selo { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.selo-analise { background: #fef3c7; color: var(--amarelo); }
+.selo-aprovado { background: #dcfce7; color: var(--verde); }
+.selo-reprovado { background: #fee2e2; color: var(--vermelho); }
+.selo-cancelado { background: #e5e7eb; color: #4b5563; }
+.selo-contrato { background: #dbeafe; color: var(--azul-escuro); }
+
+/* Caixa de erro/acesso negado */
+.caixa { max-width: 520px; margin: 1rem auto; text-align: center; }
+.caixa h1 { color: var(--vermelho); }
+
+@media (max-width: 600px) { .conteudo { margin: 0.75rem; padding: 1rem; } }

@@ -38,7 +38,7 @@ exports.formNovo = (req, res) => {
 exports.criar = async (req, res) => {
     try {
         await Cliente.create(dadosDoCliente(req.body));
-        res.redirect('/clientes');
+        res.redirect(req.session.usuario && req.session.usuario.perfil === 'agente' ? '/clientes' : '/auth/cadastro');
     } catch (err) {
         res.status(400).render('clientes/novo', { cliente: dadosDoCliente(req.body), erro: mensagemDeErro(err) });
     }
